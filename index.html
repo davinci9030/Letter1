@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Devu 💌</title>
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        background: linear-gradient(to right, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        color: #333;
+        position: relative;
+    }
+    .letter-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 600px;
+        text-align: left;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        display: none;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease;
+    }
+    .letter-container.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    h1 {
+        text-align: center;
+        color: #ff6b81;
+    }
+    .open-button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff6b81;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+    .open-button:hover {
+        transform: scale(1.05);
+        background-color: #ff4c61;
+    }
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        color: #ff6b81;
+        animation: float 6s infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<button class="open-button" id="openLetter">Click to open your letter 💌</button>
+
+<div class="letter-container" id="letter">
+    <h1>💌 To My Dearest Devu 💌</h1>
+    <p>I’m sorry if I never told you this before… You were my first love, my first dream of what love truly feels like — you were everything to me. Through you, I truly understood what it means to care for someone with all your heart.</p>
+    
+    <p>I’ve always imagined us standing together through everything, supporting each other no matter what. You’re becoming a doctor, saving lives and chasing your dreams, and I’m becoming an advocate, fighting for justice. I can already see us cheering each other on, laughing, loving, and building a beautiful life together, Devu.</p>
+    
+    <p>I promise to always love you with all my heart, to be by your side through every step of your journey, and to make you smile every single day. You’ve already made my world brighter — now let me make yours just as magical, Devu.</p>
+    
+    <p><strong>With all my love,</strong><br>
+    <em>Your only Shundapi 🤍</em></p>
+</div>
+
+<script>
+    // Show letter on button click
+    const button = document.getElementById('openLetter');
+    const letter = document.getElementById('letter');
+
+    button.addEventListener('click', () => {
+        button.style.display = 'none';
+        letter.classList.add('show');
+        createHearts();
+    });
+
+    // Create floating hearts
+    function createHearts() {
+        for(let i=0; i<30; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+            heart.style.fontSize = 10 + Math.random() * 30 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(() => {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+            heart.style.fontSize = 10 + Math.random() * 30 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
